@@ -452,6 +452,8 @@ section[id] {
 
   .main-nav a:hover { color: var(--text); }
   .main-nav a.active { color: var(--accent); }
+  .site-header.scrolled .main-nav a { color: var(--text); }
+  .site-header.scrolled .main-nav a.active { color: var(--accent); }
 
   body.menu-open .site-header {
     background: transparent;
@@ -464,7 +466,7 @@ section[id] {
   .menu-toggle.active span:first-child { transform: rotate(45deg); }
   .menu-toggle.active span:last-child { transform: rotate(-45deg); }
 
-  .theme-toggle {
+  .site-header .theme-toggle {
     position: fixed;
     top: 22px;
     right: 82px;
@@ -477,10 +479,10 @@ section[id] {
     transform: none;
   }
 
-  .theme-toggle:hover { transform: none; }
+  .site-header .theme-toggle:hover { transform: none; }
 
-  .theme-toggle-thumb,
-  html[data-theme="dark"] .theme-toggle-thumb {
+  .site-header .theme-toggle-thumb,
+  html[data-theme="dark"] .site-header .theme-toggle-thumb {
     top: 10px;
     left: 10px;
     width: 24px;
@@ -509,7 +511,7 @@ section[id] {
   .brand { font-size: 10px; }
   .main-nav { padding: 104px 22px 28px; }
   .main-nav a { min-height: 80px; font-size: 32px; }
-  .theme-toggle { top: 14px; right: 66px; }
+  .site-header .theme-toggle { top: 14px; right: 66px; }
   .story-copy { font-size: 16px; }
   .page-hero { min-height: 72vh; padding: 140px 0 70px; }
   .page-title { font-size: 72px; }
@@ -610,7 +612,20 @@ html[data-theme="dark"] .lightbox-close { color: white; }
 
 @media (max-width: 980px) {
   html[data-theme="dark"] .main-nav { background: #080a0c; }
+  html[data-theme="dark"] .site-header .theme-toggle { border-color: transparent; background: transparent; }
   html[data-theme="dark"] .main-nav a { color: var(--text); }
   html[data-theme="dark"] .main-nav a.active { color: var(--accent); }
+  html[data-theme="dark"] .site-header .main-nav a,
+  html[data-theme="dark"] .site-header:not(.scrolled) .main-nav a,
+  html[data-theme="dark"] .site-header.scrolled .main-nav a { color: var(--text); }
+  html[data-theme="dark"] .site-header .main-nav a.active,
+  html[data-theme="dark"] .site-header:not(.scrolled) .main-nav a.active,
+  html[data-theme="dark"] .site-header.scrolled .main-nav a.active { color: var(--accent); }
   html[data-theme="dark"] body.menu-open .site-header { color: var(--text); }
+}
+
+@media (max-width: 380px) {
+  .next-page-grid { gap: 16px; }
+  .next-page-panel .section-title { font-size: 34px; }
+  .circle-link { width: 56px; height: 56px; }
 }
