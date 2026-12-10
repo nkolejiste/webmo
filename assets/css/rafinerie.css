@@ -48,6 +48,11 @@ button { font: inherit; }
 .menu-toggle span { display: block; width: 100%; height: 1px; background: currentColor; margin: 7px 0; transition: transform .3s ease; }
 
 
+.mobile-nav-label,
+.theme-control-label { display: none; }
+
+.theme-control { display: contents; }
+
 .theme-toggle {
   position: relative;
   width: 50px;
@@ -118,18 +123,61 @@ html[data-theme="dark"] .theme-toggle-thumb {
 .reveal.visible { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 980px) {
-  .menu-toggle { display: block; position: relative; z-index: 102; }
-  .main-nav { position: fixed; inset: 0; background: rgba(245,245,243,.98); flex-direction: column; align-items: flex-start; justify-content: center; padding: 0 32px; gap: 26px; transform: translateX(100%); transition: transform .35s ease; }
-  .main-nav.open { transform: translateX(0); }
-  .main-nav a { font-size: 34px; letter-spacing: -.03em; text-transform: none; }
-  .menu-toggle.active span:first-child { transform: translateY(4px) rotate(45deg); }
-  .menu-toggle.active span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .menu-toggle {
+    display: flex;
+    position: relative;
+    z-index: 102;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid rgba(17,19,21,.14);
+    border-radius: 50%;
+    background: rgba(245,245,243,.78);
+    backdrop-filter: blur(14px);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    transition: background .25s ease, border-color .25s ease, color .25s ease, transform .25s ease;
+  }
+  .menu-toggle span { width: 19px; margin: 0; }
+  .main-nav {
+    position: fixed;
+    inset: 82px 14px 14px;
+    min-height: 0;
+    padding: 28px 24px 22px;
+    border: 1px solid rgba(17,19,21,.10);
+    border-radius: 28px;
+    background: rgba(245,245,243,.88);
+    backdrop-filter: blur(26px) saturate(135%);
+    box-shadow: 0 24px 70px rgba(17,19,21,.14);
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-12px) scale(.985);
+    transform-origin: top right;
+    transition: opacity .25s ease, transform .32s cubic-bezier(.2,.8,.2,1), visibility .32s ease;
+  }
+  .main-nav.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); }
+  .mobile-nav-label { display: block; margin: 2px 4px 14px; color: var(--muted); font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
+  .main-nav a { width: 100%; padding: 17px 4px; border-bottom: 1px solid var(--line); font-size: clamp(29px, 7vw, 36px); font-weight: 500; line-height: 1.08; letter-spacing: -.035em; text-transform: none; }
+  .main-nav a::after { left: auto; right: 6px; top: 50%; bottom: auto; width: 8px; height: 8px; border-radius: 50%; opacity: 0; transform: translateY(-50%) scale(.5); transition: opacity .25s ease, transform .25s ease; }
+  .main-nav a:hover::after, .main-nav a.active::after { right: 6px; opacity: 1; transform: translateY(-50%) scale(1); }
+  .theme-control { display: flex; width: 100%; margin-top: auto; padding: 22px 4px 2px; align-items: center; justify-content: space-between; gap: 20px; }
+  .theme-control-label { display: inline; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+  .menu-toggle.active span:first-child { transform: translateY(3.5px) rotate(45deg); }
+  .menu-toggle.active span:last-child { transform: translateY(-3.5px) rotate(-45deg); }
   .page-hero-grid { grid-template-columns: 1fr; gap: 48px; }
 }
 
 @media (max-width: 640px) {
   .container { width: min(calc(100% - 30px), var(--container)); }
   .site-header { height: 72px; padding-inline: 15px; }
+  .main-nav { inset: 76px 10px 10px; padding: 24px 20px 20px; border-radius: 24px; }
   .brand { font-size: 10px; }
   .page-hero { min-height: 70vh; padding: 140px 0 70px; }
   .page-title { font-size: 68px; }
@@ -167,5 +215,14 @@ html[data-theme="dark"] .placeholder-box { border-color: rgba(255,255,255,.22); 
 html[data-theme="dark"] .site-footer { background: #050607; }
 
 @media (max-width: 980px) {
-  html[data-theme="dark"] .main-nav { background: rgba(8,10,12,.98); }
+  html[data-theme="dark"] .main-nav {
+    background: rgba(8,10,12,.90);
+    border-color: rgba(255,255,255,.12);
+    box-shadow: 0 24px 70px rgba(0,0,0,.32);
+  }
+  html[data-theme="dark"] .menu-toggle {
+    color: var(--text);
+    background: rgba(8,10,12,.76);
+    border-color: rgba(255,255,255,.18);
+  }
 }

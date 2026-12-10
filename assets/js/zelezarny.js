@@ -82,8 +82,12 @@ function renderZelezarnyHeader() {
     </button>
 
     <nav class="main-nav" id="mainNav" aria-label="Navigace Železáren">
+      <span class="mobile-nav-label" aria-hidden="true">Navigace</span>
       ${links}
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout na tmavý motiv"><span class="theme-toggle-thumb" aria-hidden="true"></span></button>
+      <span class="theme-control">
+        <span class="theme-control-label">Motiv</span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout na tmavý motiv"><span class="theme-toggle-thumb" aria-hidden="true"></span></button>
+      </span>
     </nav>`;
 }
 

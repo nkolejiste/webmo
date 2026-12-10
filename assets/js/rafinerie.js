@@ -71,8 +71,12 @@ function renderRafinerieHeader() {
     </button>
 
     <nav class="main-nav" id="mainNav" aria-label="Navigace Rafinerie">
+      <span class="mobile-nav-label" aria-hidden="true">Navigace</span>
       <a class="active" aria-current="page" href="${new URL("rafinerie/index.html", webRoot).href}">Rafinerie</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout na tmavý motiv"><span class="theme-toggle-thumb" aria-hidden="true"></span></button>
+      <span class="theme-control">
+        <span class="theme-control-label">Motiv</span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout na tmavý motiv"><span class="theme-toggle-thumb" aria-hidden="true"></span></button>
+      </span>
     </nav>`;
 }
 
