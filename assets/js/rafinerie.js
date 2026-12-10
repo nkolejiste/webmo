@@ -71,12 +71,8 @@ function renderRafinerieHeader() {
     </button>
 
     <nav class="main-nav" id="mainNav" aria-label="Navigace Rafinerie">
-      <span class="mobile-nav-label" aria-hidden="true">Navigace</span>
       <a class="active" aria-current="page" href="${new URL("rafinerie/index.html", webRoot).href}">Rafinerie</a>
-      <span class="theme-control">
-        <span class="theme-control-label">Motiv</span>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout na tmavý motiv"><span class="theme-toggle-thumb" aria-hidden="true"></span></button>
-      </span>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Přepnout na tmavý motiv"><span class="theme-toggle-thumb" aria-hidden="true"></span></button>
     </nav>`;
 }
 
@@ -97,6 +93,7 @@ function initRafinerieInteractions() {
     mainNav?.classList.remove("open");
     menuToggle?.classList.remove("active");
     menuToggle?.setAttribute("aria-expanded", "false");
+    menuToggle?.setAttribute("aria-label", "Otevřít menu");
     document.body.classList.remove("menu-open");
   };
 
@@ -107,6 +104,7 @@ function initRafinerieInteractions() {
     const open = mainNav?.classList.toggle("open") ?? false;
     menuToggle.classList.toggle("active", open);
     menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Zavřít menu" : "Otevřít menu");
     document.body.classList.toggle("menu-open", open);
   });
 
