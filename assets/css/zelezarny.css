@@ -29,6 +29,7 @@ body.detail-open { overflow: hidden; }
 
 img {
   width: 100%;
+  height: auto;
   display: block;
 }
 
