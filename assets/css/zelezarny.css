@@ -1,9 +1,29 @@
+/* Písmo Inter (OFL) – načítá se z vlastního webu, ne z internetu třetích stran */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 :root {
   --bg: #f5f5f3;
   --text: #111315;
   --muted: #666c72;
   --line: rgba(17, 19, 21, 0.14);
   --accent: #d54a3c;
+  --accent-deep: #c23c2e;
+  --accent-text: var(--accent-deep);
   --container: 1240px;
   --wide: 1500px;
 }
@@ -139,7 +159,7 @@ button { font: inherit; }
 
 .eyebrow {
   margin: 0 0 26px;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 11px;
   font-weight: 700;
   letter-spacing: .2em;
@@ -233,12 +253,12 @@ button { font: inherit; }
 }
 
 .next-page-panel {
-  background: var(--accent);
+  background: var(--accent-deep);
   color: white;
   padding: 90px 0;
 }
 
-.next-page-panel .eyebrow { color: rgba(255,255,255,.72); }
+.next-page-panel .eyebrow { color: #fff; }
 
 .next-page-grid {
   display: flex;
@@ -257,7 +277,7 @@ button { font: inherit; }
   transition: background .25s ease, color .25s ease;
 }
 
-.circle-link:hover { background: white; color: var(--accent); }
+.circle-link:hover { background: white; color: var(--accent-deep); }
 
 .site-footer {
   padding: 70px 0 40px;
@@ -569,6 +589,7 @@ html[data-theme="dark"] {
   --bg: #080a0c;
   --text: #f1f1ed;
   --muted: #9ca2a8;
+  --accent-text: var(--accent);
   --line: rgba(255, 255, 255, 0.13);
 }
 
@@ -655,3 +676,6 @@ html[data-theme="dark"] .lightbox-close { color: white; }
     box-shadow: 0 2px 8px rgba(0,0,0,.35);
   }
 }
+
+/* Titulek nad fotkou v hero: světle korálová, aby byl na fotce čitelný (kontrast ≥ 4,5 : 1) */
+.page-hero-image .eyebrow { color: #f78e7e; }

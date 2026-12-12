@@ -1,3 +1,21 @@
+/* Písmo Inter (OFL) – načítá se z vlastního webu, ne z internetu třetích stran */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 :root {
   --bg: #f5f5f3;
   --panel: #fbfbfa;
@@ -5,6 +23,8 @@
   --muted: #666c72;
   --line: rgba(17, 19, 21, 0.14);
   --accent: #d54a3c;
+  --accent-deep: #c23c2e;
+  --accent-text: var(--accent-deep);
   --container: 1240px;
 }
 
@@ -63,7 +83,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .hero-content { position: relative; z-index: 2; padding-bottom: 90px; }
-.eyebrow { margin: 0 0 26px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.eyebrow { margin: 0 0 26px; color: var(--accent-text); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .display-title { margin: 0; max-width: 1030px; font-size: clamp(58px, 8vw, 122px); font-weight: 500; letter-spacing: -.055em; line-height: .96; }
 .hero-lead { max-width: 620px; margin: 35px 0 38px; font-size: clamp(17px, 2vw, 22px); color: rgba(255,255,255,.74); }
 .text-link { display: inline-flex; align-items: center; gap: 18px; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
@@ -79,7 +99,7 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid var(--line);
   background: var(--panel);
   display: flex;
-  align-items: flex-end;
+  align-items: stretch;
   padding: 38px;
   transition: transform .35s ease, border-color .35s ease;
 }
@@ -103,11 +123,11 @@ a { color: inherit; text-decoration: none; }
 .areal-card::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(255,255,255,.82), transparent 68%); }
 .areal-card:hover { transform: translateY(-5px); border-color: rgba(213,74,60,.65); }
 .areal-card:hover::before { transform: scale(1.035); }
-.areal-card-content { position: relative; z-index: 2; width: 100%; }
+.areal-card-content { position: relative; z-index: 2; width: 100%; display: flex; flex-direction: column; }
 .areal-label { display: block; margin-bottom: 120px; color: rgba(17,19,21,.48); font-size: 11px; letter-spacing: .18em; }
-.areal-card h3 { margin: 0; font-size: clamp(48px, 5vw, 76px); font-weight: 500; letter-spacing: -.055em; line-height: .95; }
+.areal-card h2 { margin: 0; font-size: clamp(48px, 5vw, 76px); font-weight: 500; letter-spacing: -.055em; line-height: .95; }
 .areal-card p { max-width: 420px; margin: 18px 0 27px; color: var(--muted); }
-.areal-arrow { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(213,74,60,.5); color: var(--accent); transition: .25s ease; }
+.areal-arrow { margin-top: auto; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(213,74,60,.5); color: var(--accent); transition: .25s ease; }
 .areal-card:hover .areal-arrow { background: var(--accent); color: white; }
 
 .site-footer { padding: 70px 0 40px; background: #f5f5f2; border-top: 1px solid var(--line); }
@@ -148,6 +168,7 @@ html[data-theme="dark"] {
   --panel: #15191e;
   --text: #f1f1ed;
   --muted: #9ca2a8;
+  --accent-text: var(--accent);
   --line: rgba(255, 255, 255, 0.13);
 }
 
@@ -189,3 +210,6 @@ html[data-theme="dark"] .site-footer { background: #050607; }
   }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Titulek nad fotkou v hero: světle korálová, aby byl na fotce čitelný (kontrast ≥ 4,5 : 1) */
+.hero .eyebrow { color: #f78e7e; }

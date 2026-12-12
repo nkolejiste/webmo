@@ -1,9 +1,29 @@
+/* Písmo Inter (OFL) – načítá se z vlastního webu, ne z internetu třetích stran */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/inter-latin-ext-wght-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../fonts/inter-latin-wght-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
 :root {
   --bg: #f5f5f3;
   --text: #111315;
   --muted: #666c72;
   --line: rgba(17, 19, 21, 0.14);
   --accent: #d54a3c;
+  --accent-deep: #c23c2e;
+  --accent-text: var(--accent-deep);
   --container: 1240px;
   --wide: 1500px;
 }
@@ -87,7 +107,7 @@ html[data-theme="dark"] .theme-toggle-thumb {
   box-shadow: 0 2px 10px rgba(0,0,0,.32);
 }
 
-.eyebrow { margin: 0 0 26px; color: var(--accent); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+.eyebrow { margin: 0 0 26px; color: var(--accent-text); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
 .page-title, .section-title { margin: 0; font-weight: 500; letter-spacing: -.055em; line-height: .96; }
 .section-title { font-size: clamp(46px, 6vw, 86px); }
 .page-hero { min-height: 69vh; padding: 180px 0 92px; display: flex; align-items: flex-end; background: radial-gradient(circle at 75% 20%, rgba(213,74,60,.10), transparent 32%), linear-gradient(180deg, #ffffff, #f5f5f2); }
@@ -99,11 +119,11 @@ html[data-theme="dark"] .theme-toggle-thumb {
 .placeholder-box { min-height: 360px; border: 1px dashed rgba(17,19,21,.24); display: grid; place-items: center; text-align: center; padding: 35px; background: linear-gradient(135deg, rgba(213,74,60,.06), transparent 46%); }
 .placeholder-box p { max-width: 600px; color: var(--muted); }
 
-.next-page-panel { background: var(--accent); color: white; padding: 78px 0; }
+.next-page-panel { background: var(--accent-deep); color: white; padding: 78px 0; }
 .next-page-grid { display: flex; justify-content: space-between; gap: 30px; align-items: center; }
-.next-page-panel .eyebrow { color: rgba(255,255,255,.7); }
+.next-page-panel .eyebrow { color: #fff; }
 .circle-link { width: 88px; height: 88px; border: 1px solid rgba(255,255,255,.65); border-radius: 50%; display: grid; place-items: center; font-size: 28px; transition: .25s ease; }
-.circle-link:hover { background: white; color: var(--accent); }
+.circle-link:hover { background: white; color: var(--accent-deep); }
 
 .site-footer { padding: 70px 0 40px; background: #f5f5f2; border-top: 1px solid var(--line); }
 .footer-grid { display: grid; grid-template-columns: 1fr auto; gap: 50px; }
@@ -163,6 +183,7 @@ html[data-theme="dark"] {
   --bg: #080a0c;
   --text: #f1f1ed;
   --muted: #9ca2a8;
+  --accent-text: var(--accent);
   --line: rgba(255, 255, 255, 0.13);
 }
 
